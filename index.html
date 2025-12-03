@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>COMICLANDIA — Tienda de Cómics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">COMIC<span>LANDIA</span></div>
+      <div class="tag">La casa del cómic</div>
+    </div>
+    <nav class="main-nav">
+      <input id="search" type="search" placeholder="Buscar por título..." />
+      <select id="filterEditorial"><option value="">Todas editoriales</option></select>
+      <select id="filterGenero"><option value="">Todos los géneros</option></select>
+      <button id="btnCart" class="btn">Carrito (<span id="cartCount">0</span>)</button>
+      <button id="btnLogin" class="btn">Iniciar sesión</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>¡Bienvenido a COMICLANDIA!</h1>
+      <p>Ediciones nuevas, coleccionables y clásicos — todo en un solo lugar.</p>
+      <div class="hero-actions">
+        <button id="showCatalog" class="btn primary">Ver catálogo</button>
+        <button id="showPreventa" class="btn">Preventas</button>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogSection">
+      <h2>Catálogo</h2>
+      <div class="controls">
+        <label>Ordenar:
+          <select id="sortSelect">
+            <option value="default">Por defecto</option>
+            <option value="price-asc">Precio: bajo → alto</option>
+            <option value="price-desc">Precio: alto → bajo</option>
+          </select>
+        </label>
+      </div>
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <section class="preventa-section hidden" id="preventaSection">
+      <h2>Preventas / Cotizaciones</h2>
+      <form id="preventaForm" class="form">
+        <label>Título o nota<input id="preTitulo" /></label>
+        <label>Cantidad<input id="preCant" type="number" min="1" value="1" /></label>
+        <label>Comentarios<textarea id="preNote"></textarea></label>
+        <button class="btn primary" type="submit">Cotizar</button>
+      </form>
+      <div id="preventaResult" class="card hidden"></div>
+    </section>
+
+    <section class="contact-section">
+      <h2>Contacto / Suscripción</h2>
+      <form id="contactForm" class="form">
+        <label>Nombre<input id="contactName" required /></label>
+        <label>Email<input id="contactEmail" type="email" required /></label>
+        <label>Mensaje<textarea id="contactMsg"></textarea></label>
+        <label><input id="subscribe" type="checkbox" /> Suscribirme a novedades</label>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Carrito modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Carrito</h3>
+      <div id="cartItems"></div>
+      <div class="cart-summary">
+        <div>Total: $<span id="cartTotal">0.00</span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCheckout" class="btn primary">Pagar (simulado)</button>
+        <button id="btnCloseCart" class="btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login/Register modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="loginTitle">Iniciar sesión</h3>
+      <form id="loginForm" class="form">
+        <label>Email<input id="loginEmail" type="email" required /></label>
+        <label>Contraseña<input id="loginPass" type="password" required /></label>
+        <button class="btn primary" type="submit">Entrar</button>
+      </form>
+      <p>¿No tienes cuenta? <a href="#" id="showRegister">Regístrate</a></p>
+      <div id="registerWrap" class="hidden">
+        <h4>Registro</h4>
+        <form id="registerForm" class="form">
+          <label>Nombre<input id="regName" required /></label>
+          <label>Email<input id="regEmail" type="email" required /></label>
+          <label>Contraseña<input id="regPass" type="password" required /></label>
+          <button class="btn" type="submit">Crear cuenta</button>
+        </form>
+    </div>
+      <div class="modal-actions"><button id="btnCloseLogin" class="btn">Cerrar</button></div>
+    </div>
+  </div>
+
+  <!-- Checkout modal (simulación) -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Checkout (Simulado)</h3>
+      <form id="checkoutForm" class="form">
+        <label>Nombre (tarjeta)<input id="payName" required /></label>
+        <label>Dirección<input id="payAddress" required /></label>
+        <label>Método de pago
+          <select id="payMethod">
+            <option value="card">Tarjeta (simulado)</option>
+            <option value="paypal">PayPal (simulado)</option>
+            <option value="transfer">Transferencia</option>
+          </select>
+        </label>
+        <button class="btn primary" type="submit">Procesar pago</button>
+      </form>
+      <div class="modal-actions"><button id="btnCloseCheckout" class="btn">Cerrar</button></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div>© COMICLANDIA — Todos los derechos reservados</div>
+    <div><a href="admin.html" target="_blank">Panel Admin</a></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
